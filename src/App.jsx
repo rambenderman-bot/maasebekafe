@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Clock, Instagram, Menu as MenuIcon, X, MessageCircle, ChevronDown, Bell } from 'lucide-react';
+import { MapPin, Clock, Instagram, Menu as MenuIcon, X, MessageCircle, ChevronDown, Bell, Facebook, Phone, Navigation, Car, Plus, Minus, Type, Link as LinkIcon, Eye, Pause, BookOpen, RotateCcw, Moon, Share2 } from 'lucide-react';
 
 // ==========================================
 // מודול ה-CMS (מערכת ניהול תוכן - ברירת מחדל)
@@ -21,8 +21,14 @@ const DEFAULT_SITE_DATA = {
     whatsapp: "https://wa.me/972544722151",
     whatsappGroup: "https://chat.whatsapp.com/JeQLGWS6dWS5DokqbahIfb?mode=gi_t",
     instagram: "https://instagram.com/maase_bekafe",
+    facebook: "https://www.facebook.com/profile.php?id=61589593019441",
     beitaWebsite: "https://www.kfar-saba.muni.il/%D7%91%D7%99%D7%AA-%D7%AA%D7%A8%D7%91%D7%95%D7%AA-%D7%A2-%D7%A9-%D7%A8%D7%99%D7%99%D7%96%D7%9C/"
   },
+  parking: [
+    { name: "רחוב גורדון", desc: "מגרש חניה חינמי, על בסיס מקום פנוי", note: "חינם", query: "רחוב גורדון כפר סבא" },
+    { name: "שדרות ששת הימים", desc: "חניה ברחוב, כ-400 מטר מהעגלה", note: "≈400 מ׳", query: "שדרות ששת הימים כפר סבא" },
+    { name: "קניון ערים", desc: "חניון הקניון, קרוב ונוח", note: "חניון", query: "קניון ערים כפר סבא" }
+  ],
   images: {
     hero: { url: "https://maasebekafe.wordpress.com/wp-content/uploads/2026/04/gemini_generated_image_v7ch22v7ch22v7ch.png", alt: "עגלת קפה בטבע בכפר סבא" },
     about: { url: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80", alt: "לקוחות נהנים מקפה ואווירה קהילתית בחוץ" },
@@ -126,7 +132,7 @@ const DEFAULT_SITE_DATA = {
   legal: {
     accessibility: {
       title: "הצהרת נגישות",
-      content: "אנו ב'מעשה בקפה' רואים חשיבות רבה במתן שירות שוויוני, מכובד ונגיש לכלל לקוחותינו, לרבות אנשים עם מוגבלויות.\n\nנגישות המקום (ביתה - בית התרבות):\nהעגלה ממוקמת במרחב הפתוח וקיימת גישה רציפה. ישנן פינות ישיבה נגישות במרחב. יש שירותי נכים וחניות נכים.\n\nנגישות האתר:\nאתר זה פותח תוך התחשבות בהנחיות הנגישות, לרבות תמיכה בניווט מקלדת, ניגודיות צבעים והוספת תוויות טקסט חלופי (alt) לתמונות למען קוראי מסך.\n\nאנו ממשיכים במאמצים לשפר את הנגישות בכל עת. אם נתקלתם בבעיית נגישות באתר או במקום, נשמח אם תפנו אלינו כדי שנוכל לתקן זאת בהקדם."
+      content: "אנו ב'מעשה בקפה' רואים חשיבות רבה במתן שירות שוויוני, מכובד ונגיש לכלל לקוחותינו, לרבות אנשים עם מוגבלויות.\n\nנגישות המקום (ביתה - בית התרבות):\nהעגלה ממוקמת במרחב הפתוח וקיימת גישה רציפה. ישנן פינות ישיבה נגישות במרחב. יש שירותי נכים וחניות נכים.\n\nנגישות האתר:\nאתר זה פותח תוך התחשבות בהנחיות הנגישות, לרבות תמיכה בניווט מקלדת, ניגודיות צבעים והוספת תוויות טקסט חלופי (alt) לתמונות למען קוראי מסך.\n\nבאתר קיים תפריט נגישות (הכפתור העגול בפינת המסך) המאפשר להגדיל את הטקסט, להפעיל ניגודיות גבוהה, להדגיש קישורים ופוקוס, לעצור אנימציות ולעבור לפונט קריא.\n\nאנו ממשיכים במאמצים לשפר את הנגישות בכל עת. אם נתקלתם בבעיית נגישות באתר או במקום, נשמח אם תפנו אלינו כדי שנוכל לתקן זאת בהקדם."
     },
     terms: {
       title: "תנאי שימוש",
@@ -281,6 +287,7 @@ export default function App() {
             whatsapp: gen['וואטסאפ'] || DEFAULT_SITE_DATA.contact.whatsapp,
             whatsappGroup: gen['קבוצת עדכונים'] || DEFAULT_SITE_DATA.contact.whatsappGroup,
             instagram: gen['אינסטגרם'] || DEFAULT_SITE_DATA.contact.instagram,
+            facebook: gen['פייסבוק'] || DEFAULT_SITE_DATA.contact.facebook,
             beitaWebsite: gen['אתר ביתה'] || DEFAULT_SITE_DATA.contact.beitaWebsite
           },
           images: parsedImages.hero.url ? parsedImages : DEFAULT_SITE_DATA.images,
@@ -301,7 +308,53 @@ export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState(null); 
   const [activeModal, setActiveModal] = useState(null); 
-  const [showCookieBanner, setShowCookieBanner] = useState(false); 
+  const [showCookieBanner, setShowCookieBanner] = useState(false);
+  const [isSocialOpen, setIsSocialOpen] = useState(false);
+  const [isA11yOpen, setIsA11yOpen] = useState(false);
+  const [a11y, setA11y] = useState({
+    fontScale: 1,
+    contrast: false,
+    links: false,
+    focus: false,
+    noMotion: false,
+    readable: false
+  });
+
+  // טעינת הגדרות נגישות שנשמרו
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('a11ySettings');
+      if (saved) setA11y(prev => ({ ...prev, ...JSON.parse(saved) }));
+    } catch (e) { /* התעלמות */ }
+  }, []);
+
+  // החלת הגדרות הנגישות על הדף + שמירה
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('acc-contrast', a11y.contrast);
+    root.classList.toggle('acc-links', a11y.links);
+    root.classList.toggle('acc-focus', a11y.focus);
+    root.classList.toggle('acc-no-motion', a11y.noMotion);
+    root.classList.toggle('acc-readable', a11y.readable);
+    root.style.fontSize = `${Math.round(a11y.fontScale * 100)}%`;
+    try { localStorage.setItem('a11ySettings', JSON.stringify(a11y)); } catch (e) { /* התעלמות */ }
+  }, [a11y]);
+
+  const changeFont = (dir) => setA11y(prev => {
+    const next = Math.min(1.6, Math.max(0.9, +(prev.fontScale + dir * 0.1).toFixed(2)));
+    return { ...prev, fontScale: next };
+  });
+  const toggleA11y = (key) => setA11y(prev => ({ ...prev, [key]: !prev[key] }));
+  const resetA11y = () => setA11y({ fontScale: 1, contrast: false, links: false, focus: false, noMotion: false, readable: false });
+
+  // סגירת פאנלים צפים עם מקש Escape
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') { setIsSocialOpen(false); setIsA11yOpen(false); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   // בחירת הקטגוריה הראשונה רק אחרי שהנתונים נטענו
   useEffect(() => {
@@ -384,6 +437,21 @@ export default function App() {
           .animate-slide-up {
             animation: slideUp 0.5s ease-out forwards;
           }
+
+          /* ===== נגישות ===== */
+          html.acc-contrast { filter: invert(1) hue-rotate(180deg); background: #ffffff; }
+          html.acc-contrast img,
+          html.acc-contrast iframe,
+          html.acc-contrast video,
+          html.acc-contrast [style*="background-image"] { filter: invert(1) hue-rotate(180deg); }
+          html.acc-links a { text-decoration: underline !important; text-underline-offset: 3px; font-weight: 700 !important; }
+          html.acc-focus a:focus,
+          html.acc-focus button:focus,
+          html.acc-focus input:focus,
+          html.acc-focus select:focus,
+          html.acc-focus [tabindex]:focus { outline: 3px solid #1d4ed8 !important; outline-offset: 2px !important; }
+          html.acc-no-motion *, html.acc-no-motion { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+          html.acc-readable, html.acc-readable * { font-family: Arial, Helvetica, sans-serif !important; letter-spacing: .03em; word-spacing: .12em; line-height: 1.7 !important; }
         `}
       </style>
 
@@ -404,6 +472,7 @@ export default function App() {
               <a href="#menu" className="text-stone-600 hover:text-[#d78594] font-medium transition-colors rounded-md px-2 py-1">תפריט</a>
               <a href="#hours" className="text-stone-600 hover:text-[#d78594] font-medium transition-colors rounded-md px-2 py-1">שעות פתיחה</a>
               <a href="#gallery" className="text-stone-600 hover:text-[#d78594] font-medium transition-colors rounded-md px-2 py-1">גלריה</a>
+              <a href="#parking" className="text-stone-600 hover:text-[#d78594] font-medium transition-colors rounded-md px-2 py-1">חניה</a>
               <a href="#contact" className="text-stone-600 hover:text-[#d78594] font-medium transition-colors rounded-md px-2 py-1">צור קשר</a>
             </div>
 
@@ -426,6 +495,7 @@ export default function App() {
               <a href="#menu" onClick={() => setIsMenuOpen(false)} className="block px-3 py-3 rounded-lg text-stone-600 font-medium hover:bg-stone-50 hover:text-[#d78594]">תפריט</a>
               <a href="#hours" onClick={() => setIsMenuOpen(false)} className="block px-3 py-3 rounded-lg text-stone-600 font-medium hover:bg-stone-50 hover:text-[#d78594]">שעות פתיחה</a>
               <a href="#gallery" onClick={() => setIsMenuOpen(false)} className="block px-3 py-3 rounded-lg text-stone-600 font-medium hover:bg-stone-50 hover:text-[#d78594]">גלריה</a>
+              <a href="#parking" onClick={() => setIsMenuOpen(false)} className="block px-3 py-3 rounded-lg text-stone-600 font-medium hover:bg-stone-50 hover:text-[#d78594]">חניה</a>
               <a href="#contact" onClick={() => setIsMenuOpen(false)} className="block px-3 py-3 rounded-lg text-stone-600 font-medium hover:bg-stone-50 hover:text-[#d78594]">צור קשר</a>
             </div>
           </div>
@@ -598,6 +668,81 @@ export default function App() {
         </div>
       </section>
 
+      {/* Parking Section */}
+      <section id="parking" className="py-24 bg-white border-t border-stone-100 scroll-mt-20 md:scroll-mt-36">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="text-4xl font-bold text-stone-800 mb-4">חניה והגעה</h2>
+            <div className="w-16 h-1 bg-[#d78594] mx-auto mb-6"></div>
+            <p className="text-lg text-stone-600 max-w-2xl mx-auto">
+              כמה אזורים בהם הסיכוי למצוא חניה גבוה יותר. לחצו על "נווט" ותגיעו אלינו בקלות.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8 items-stretch">
+            {/* Map */}
+            <div className="w-full h-72 lg:h-full min-h-[320px] bg-stone-100 rounded-2xl overflow-hidden relative shadow-inner border border-stone-100">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3375.0569766943896!2d34.9080554!3d32.1755106!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzLCsDEwJzMxLjgiTiAzNMKwNTQnMjkuMCJF!5e0!3m2!1siw!2sil!4v1620000000000!5m2!1siw!2sil"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+                title="מפת אזורי חניה למעשה בקפה"
+              ></iframe>
+            </div>
+
+            {/* Parking cards */}
+            <div className="space-y-4">
+              {SITE_DATA.parking.map((spot, index) => (
+                <article key={index} className="bg-stone-50 rounded-2xl border border-stone-100 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:shadow-sm transition-shadow">
+                  <div className="flex items-start gap-3">
+                    <div className="flex-shrink-0 w-11 h-11 rounded-full bg-[#d78594]/10 flex items-center justify-center">
+                      <Car className="h-5 w-5 text-[#d78594]" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h3 className="text-lg font-bold text-stone-800">{spot.name}</h3>
+                        {spot.note && (
+                          <span className="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">{spot.note}</span>
+                        )}
+                      </div>
+                      <p className="text-stone-500 text-sm mt-1 leading-tight">{spot.desc}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <a
+                      href={`https://waze.com/ul?q=${encodeURIComponent(spot.query)}&navigate=yes`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-[#d78594] hover:bg-[#c27280] text-white text-sm font-medium px-4 py-2.5 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#d78594]"
+                      aria-label={`ניווט ב-Waze אל ${spot.name}`}
+                    >
+                      <Navigation className="h-4 w-4" aria-hidden="true" />
+                      Waze
+                    </a>
+                    <a
+                      href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(spot.query)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-white border border-stone-200 hover:bg-stone-100 text-stone-700 text-sm font-medium px-4 py-2.5 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-stone-300"
+                      aria-label={`ניווט ב-Google Maps אל ${spot.name}`}
+                    >
+                      <MapPin className="h-4 w-4" aria-hidden="true" />
+                      Maps
+                    </a>
+                  </div>
+                </article>
+              ))}
+              <p className="text-stone-400 text-xs text-center pt-2">
+                * זמינות החניה משתנה לפי שעות היום. במקום קיימות גם חניות נכים.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Clean Footer */}
       <footer id="contact" className="bg-stone-900 text-stone-100 py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -719,6 +864,144 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* Floating Social Button (bottom-left) */}
+      <div className="fixed bottom-6 left-6 z-[80] flex flex-col items-center gap-3">
+        {isSocialOpen && (
+          <div className="flex flex-col items-center gap-3 mb-1">
+            <a
+              href={SITE_DATA.contact.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-center w-12 h-12 rounded-full bg-[#25D366] text-white shadow-lg hover:scale-110 transition-transform focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#25D366]"
+              aria-label="שלחו לנו הודעה בוואטסאפ"
+            >
+              <MessageCircle className="h-6 w-6" aria-hidden="true" />
+            </a>
+            <a
+              href={SITE_DATA.contact.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center w-12 h-12 rounded-full text-white shadow-lg hover:scale-110 transition-transform focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500"
+              style={{ background: 'linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)' }}
+              aria-label="עקבו אחרינו באינסטגרם"
+            >
+              <Instagram className="h-6 w-6" aria-hidden="true" />
+            </a>
+            <a
+              href={SITE_DATA.contact.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center w-12 h-12 rounded-full bg-[#1877F2] text-white shadow-lg hover:scale-110 transition-transform focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1877F2]"
+              aria-label="עקבו אחרינו בפייסבוק"
+            >
+              <Facebook className="h-6 w-6" aria-hidden="true" />
+            </a>
+            <a
+              href={`tel:${SITE_DATA.contact.phone.replace(/[^0-9+]/g, '')}`}
+              className="flex items-center justify-center w-12 h-12 rounded-full bg-stone-700 text-white shadow-lg hover:scale-110 transition-transform focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-stone-500"
+              aria-label={`התקשרו אלינו ${SITE_DATA.contact.phone}`}
+            >
+              <Phone className="h-6 w-6" aria-hidden="true" />
+            </a>
+          </div>
+        )}
+        <button
+          onClick={() => setIsSocialOpen(!isSocialOpen)}
+          className="flex items-center justify-center w-14 h-14 rounded-full bg-[#d78594] hover:bg-[#c27280] text-white shadow-xl transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#d78594]"
+          aria-expanded={isSocialOpen}
+          aria-label={isSocialOpen ? "סגירת תפריט יצירת קשר" : "פתיחת תפריט יצירת קשר ורשתות חברתיות"}
+        >
+          {isSocialOpen ? <X className="h-7 w-7" aria-hidden="true" /> : <Share2 className="h-6 w-6" aria-hidden="true" />}
+        </button>
+      </div>
+
+      {/* Floating Accessibility Widget (bottom-right) */}
+      <div className="fixed bottom-6 right-6 z-[80] flex flex-col items-end gap-3">
+        {isA11yOpen && (
+          <div
+            role="dialog"
+            aria-modal="false"
+            aria-label="תפריט נגישות"
+            className="w-72 max-w-[calc(100vw-3rem)] bg-white rounded-2xl shadow-2xl border border-stone-200 p-5 mb-1 max-h-[70vh] overflow-y-auto"
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-bold text-stone-800">תפריט נגישות</h3>
+              <button
+                onClick={() => setIsA11yOpen(false)}
+                className="p-1.5 bg-stone-100 text-stone-600 rounded-full hover:bg-stone-200 transition-colors focus:outline-none focus:ring-2 focus:ring-[#d78594]"
+                aria-label="סגירת תפריט נגישות"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Font size */}
+            <div className="flex items-center justify-between bg-stone-50 rounded-xl p-3 mb-3 border border-stone-100">
+              <span className="flex items-center gap-2 text-sm font-medium text-stone-700">
+                <Type className="h-4 w-4 text-[#d78594]" aria-hidden="true" /> גודל טקסט
+              </span>
+              <div className="flex items-center gap-2">
+                <button onClick={() => changeFont(-1)} className="w-8 h-8 rounded-full bg-white border border-stone-200 flex items-center justify-center hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-[#d78594]" aria-label="הקטנת טקסט"><Minus className="h-4 w-4" aria-hidden="true" /></button>
+                <span className="text-sm font-bold text-stone-700 w-10 text-center" aria-live="polite">{Math.round(a11y.fontScale * 100)}%</span>
+                <button onClick={() => changeFont(1)} className="w-8 h-8 rounded-full bg-white border border-stone-200 flex items-center justify-center hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-[#d78594]" aria-label="הגדלת טקסט"><Plus className="h-4 w-4" aria-hidden="true" /></button>
+              </div>
+            </div>
+
+            {/* Toggles */}
+            <div className="space-y-2">
+              {[
+                { key: 'contrast', label: 'ניגודיות גבוהה', Icon: Moon },
+                { key: 'links', label: 'הדגשת קישורים', Icon: LinkIcon },
+                { key: 'focus', label: 'הדגשת פוקוס', Icon: Eye },
+                { key: 'noMotion', label: 'עצירת אנימציות', Icon: Pause },
+                { key: 'readable', label: 'פונט קריא', Icon: BookOpen }
+              ].map(({ key, label, Icon }) => (
+                <button
+                  key={key}
+                  onClick={() => toggleA11y(key)}
+                  aria-pressed={a11y[key]}
+                  className={`w-full flex items-center justify-between p-3 rounded-xl border transition-colors focus:outline-none focus:ring-2 focus:ring-[#d78594] ${
+                    a11y[key] ? 'bg-[#d78594]/10 border-[#d78594]/40' : 'bg-white border-stone-200 hover:bg-stone-50'
+                  }`}
+                >
+                  <span className="flex items-center gap-2 text-sm font-medium text-stone-700">
+                    <Icon className="h-4 w-4 text-[#d78594]" aria-hidden="true" /> {label}
+                  </span>
+                  <span className={`relative inline-block w-9 h-5 rounded-full transition-colors ${a11y[key] ? 'bg-[#d78594]' : 'bg-stone-300'}`}>
+                    <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${a11y[key] ? 'right-0.5' : 'left-0.5'}`}></span>
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <button
+              onClick={resetA11y}
+              className="w-full mt-3 flex items-center justify-center gap-2 p-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#d78594]"
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" /> איפוס הגדרות
+            </button>
+
+            <button
+              onClick={() => { setActiveModal('accessibility'); setIsA11yOpen(false); }}
+              className="w-full mt-2 text-center text-xs text-stone-500 hover:text-[#d78594] underline focus:outline-none"
+            >
+              להצהרת הנגישות המלאה
+            </button>
+          </div>
+        )}
+        <button
+          onClick={() => setIsA11yOpen(!isA11yOpen)}
+          className="flex items-center justify-center w-14 h-14 rounded-full bg-[#1d4ed8] hover:bg-[#1e40af] text-white shadow-xl transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1d4ed8]"
+          aria-expanded={isA11yOpen}
+          aria-label={isA11yOpen ? "סגירת תפריט נגישות" : "פתיחת תפריט נגישות"}
+        >
+          <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="4" r="2" />
+            <path d="M12 7c-1.5 0-4.5.8-6.5 1.3-.6.15-1 .7-.85 1.3.15.6.7 1 1.3.85C7.4 10.1 9 9.7 10 9.5v3l-2.2 6.3c-.2.6.1 1.25.7 1.45.6.2 1.25-.1 1.45-.7L11.9 15h.2l1.95 4.55c.2.6.85.9 1.45.7.6-.2.9-.85.7-1.45L14 12.5v-3c1 .2 2.6.6 4.05.95.6.15 1.15-.25 1.3-.85.15-.6-.25-1.15-.85-1.3C16.5 7.8 13.5 7 12 7z" />
+          </svg>
+        </button>
+      </div>
 
       {/* Floating Modals (Popups) for Legal Info */}
       {activeModal && (
