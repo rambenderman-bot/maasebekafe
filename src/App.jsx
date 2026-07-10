@@ -27,7 +27,7 @@ const DEFAULT_SITE_DATA = {
   parking: [
     { name: "רחוב גורדון", desc: "מגרש חניה חינמי, על בסיס מקום פנוי", note: "חינם", query: "רחוב גורדון כפר סבא" },
     { name: "שדרות ששת הימים", desc: "חניה ברחוב, כ-400 מטר מהעגלה", note: "≈400 מ׳", query: "שדרות ששת הימים כפר סבא" },
-    { name: "קניון ערים", desc: "חניון הקניון, קרוב ונוח", note: "חניון", query: "קניון ערים כפר סבא" }
+    { name: "קניון ערים", desc: "חניון חינמי, כ-10 דקות הליכה מהעגלה", note: "חינם", query: "קניון ערים כפר סבא" }
   ],
   images: {
     hero: { url: "https://maasebekafe.wordpress.com/wp-content/uploads/2026/04/gemini_generated_image_v7ch22v7ch22v7ch.png", alt: "עגלת קפה בטבע בכפר סבא" },
@@ -613,7 +613,7 @@ export default function App() {
                         )}
                       </div>
                       <div className="text-lg font-bold text-emerald-700 whitespace-nowrap leading-none mt-1 sm:mt-0">
-                        {item.price} ₪
+                        {item.price}
                       </div>
                     </article>
                   ))}
@@ -680,17 +680,39 @@ export default function App() {
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8 items-stretch">
-            {/* Map */}
-            <div className="w-full h-72 lg:h-full min-h-[320px] bg-stone-100 rounded-2xl overflow-hidden relative shadow-inner border border-stone-100">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3375.0569766943896!2d34.9080554!3d32.1755106!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzLCsDEwJzMxLjgiTiAzNMKwNTQnMjkuMCJF!5e0!3m2!1siw!2sil!4v1620000000000!5m2!1siw!2sil"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen=""
-                loading="lazy"
-                title="מפת אזורי חניה למעשה בקפה"
-              ></iframe>
+            {/* Map + navigate to the cart */}
+            <div className="flex flex-col gap-3">
+              <div className="w-full h-64 md:h-80 bg-stone-100 rounded-2xl overflow-hidden relative shadow-inner border border-stone-100">
+                <iframe
+                  src="https://maps.google.com/maps?q=32.1755106,34.9080554&z=16&output=embed"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen=""
+                  loading="lazy"
+                  title="מפת הגעה למעשה בקפה"
+                ></iframe>
+              </div>
+              <div className="flex gap-2">
+                <a
+                  href="https://waze.com/ul?ll=32.1755106,34.9080554&navigate=yes"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-[#d78594] hover:bg-[#c27280] text-white font-medium px-4 py-3 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#d78594]"
+                  aria-label="ניווט לעגלה ב-Waze"
+                >
+                  <Navigation className="h-5 w-5" aria-hidden="true" /> נווט לעגלה (Waze)
+                </a>
+                <a
+                  href="https://www.google.com/maps/dir/?api=1&destination=32.1755106,34.9080554"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-white border border-stone-200 hover:bg-stone-100 text-stone-700 font-medium px-4 py-3 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-stone-300"
+                  aria-label="ניווט לעגלה ב-Google Maps"
+                >
+                  <MapPin className="h-5 w-5" aria-hidden="true" /> Google Maps
+                </a>
+              </div>
             </div>
 
             {/* Parking cards */}
@@ -808,24 +830,25 @@ export default function App() {
               </ul>
             </div>
 
-            {/* Column 3: Map */}
+            {/* Column 3: Location */}
             <div className="flex flex-col items-start">
               <h3 className="text-xl font-bold mb-6 text-white flex items-center gap-2">
                 <MapPin className="h-6 w-6 text-[#d78594]" />
                 איפה אנחנו
               </h3>
-              <p className="mb-4 text-stone-300">{SITE_DATA.location}</p>
-              <div className="w-full h-56 bg-stone-800 rounded-xl overflow-hidden relative shadow-inner">
-                 <iframe 
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3375.0569766943896!2d34.9080554!3d32.1755106!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzLCsDEwJzMxLjgiTiAzNMKwNTQnMjkuMCJF!5e0!3m2!1siw!2sil!4v1620000000000!5m2!1siw!2sil" 
-                  width="100%" 
-                  height="100%" 
-                  style={{border:0}} 
-                  allowFullScreen="" 
-                  loading="lazy"
-                  title="מפת הגעה למעשה בקפה"
-                ></iframe>
-              </div>
+              <p className="mb-5 text-stone-300">{SITE_DATA.location}</p>
+              <a
+                href="https://waze.com/ul?ll=32.1755106,34.9080554&navigate=yes"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-stone-800 hover:bg-stone-700 text-stone-100 font-medium px-5 py-3 rounded-full transition-colors mb-3"
+              >
+                <Navigation className="h-5 w-5 text-[#d78594]" />
+                נווט אלינו
+              </a>
+              <a href="#parking" className="text-sm text-stone-400 hover:text-[#d78594] transition-colors">
+                לפרטי חניה והגעה ←
+              </a>
             </div>
 
           </div>
@@ -896,13 +919,6 @@ export default function App() {
               aria-label="עקבו אחרינו בפייסבוק"
             >
               <Facebook className="h-6 w-6" aria-hidden="true" />
-            </a>
-            <a
-              href={`tel:${SITE_DATA.contact.phone.replace(/[^0-9+]/g, '')}`}
-              className="flex items-center justify-center w-12 h-12 rounded-full bg-stone-700 text-white shadow-lg hover:scale-110 transition-transform focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-stone-500"
-              aria-label={`התקשרו אלינו ${SITE_DATA.contact.phone}`}
-            >
-              <Phone className="h-6 w-6" aria-hidden="true" />
             </a>
           </div>
         )}
